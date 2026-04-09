@@ -3,6 +3,7 @@ package org.example.dockerprac_01.board;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import org.example.dockerprac_01.board.model.BoardDto;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -18,7 +19,7 @@ public class BoardController {
     @PostMapping("/reg")
     public ResponseEntity<BoardDto.RegRes> reg(@RequestBody BoardDto.Register dto){
         BoardDto.RegRes res = boardService.reg(dto);
-        return ResponseEntity.ok(res);
+        return ResponseEntity.status(HttpStatus.CREATED).body(res);
     }
 
     @GetMapping("/list")
@@ -28,9 +29,9 @@ public class BoardController {
         return ResponseEntity.ok(dto);
     }
 
-    @GetMapping("/read")
-    public ResponseEntity read(@RequestParam(required = true, defaultValue = "1") Long idx){
-        BoardDto.RegRes res = boardService.read(idx);
+    @GetMapping("/{idx}")
+    public ResponseEntity read(@PathVariable Long idx){
+        BoardDto.GetRes res = boardService.read(idx);
         return ResponseEntity.ok(res);
     }
 }

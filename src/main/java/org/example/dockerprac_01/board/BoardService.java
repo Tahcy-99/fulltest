@@ -23,8 +23,8 @@ public class BoardService {
         return BoardDto.PageRes.toDto(res);
     }
 
-    public BoardDto.RegRes read(Long idx) {
+    public BoardDto.GetRes read(Long idx) {
         Board res = boardRepository.findById(idx).orElseThrow();
-        return BoardDto.RegRes.toDto(res);
+        return BoardDto.GetRes.toDto(res);
     }
 }

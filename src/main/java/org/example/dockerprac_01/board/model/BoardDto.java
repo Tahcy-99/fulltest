@@ -27,11 +27,27 @@ public class BoardDto {
     @Builder
     public static class RegRes {
         private Long idx;
-        private String title;
-        private String content;
+        private String message;
+        private String status;
 
         public static RegRes toDto (Board entity) {
             return RegRes.builder()
+                    .status("success")
+                    .message("게시글이 성공적으로 등록되었습니다.")
+                    .idx(entity.getId())
+                    .build();
+        }
+    }
+
+    @Getter
+    @Builder
+    public static class GetRes {
+        private Long idx;
+        private String title;
+        private String content;
+
+        public static GetRes toDto (Board entity) {
+            return GetRes.builder()
                     .idx(entity.getId())
                     .title(entity.getTitle())
                     .content(entity.getContent())
@@ -39,16 +55,19 @@ public class BoardDto {
         }
     }
 
+
     @Getter
     @Builder
     public static class ListRes {
         private Long idx;
         private String title;
+        private String content;
 
         public static ListRes toDto (Board entity) {
             return ListRes.builder()
                     .idx(entity.getId())
                     .title(entity.getTitle())
+                    .content(entity.getContent())
                     .build();
         }
     }

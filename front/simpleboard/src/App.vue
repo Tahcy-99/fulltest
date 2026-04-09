@@ -105,7 +105,7 @@ export default {
   methods: {
     async registerBoard() {
       try {
-        const res = await axios.post(`${this.baseUrl}/reg`, this.form);
+        const res = await axios.post(`${this.baseUrl}board/reg`, this.form);
         alert(`등록 성공! 생성된 번호: ${res.data.idx}`);
         this.form.title = '';
         this.form.content = '';
@@ -117,7 +117,7 @@ export default {
     },
     async fetchList() {
       try {
-        const res = await axios.get(`${this.baseUrl}/list`, {
+        const res = await axios.get(`${this.baseUrl}board/list`, {
           params: { page: 0, size: 10 }
         });
         this.boardList = res.data.boardList;
@@ -129,9 +129,7 @@ export default {
     },
     async readBoard(idx) {
       try {
-        const res = await axios.get(`${this.baseUrl}/read`, {
-          params: { idx: idx }
-        });
+        const res = await axios.get(`${this.baseUrl}board/${idx}`);
         this.detail = res.data;
       } catch (err) {
         console.error('Error reading board:', err);

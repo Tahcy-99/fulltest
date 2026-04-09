@@ -8,10 +8,10 @@ services:
     volumes:
       - ./db:/var/lib/mysql
     environment:
-      - MARIADB_ROOT_PASSWORD=dkfkqmffhqlrnfma
+      - MARIADB_ROOT_PASSWORD=qwer1234
       - MARIADB_DATABASE=simpleboard
   simpleboard-back:
-    image: tahcy/simpleboardback:0.2
+    image: tahcy/simpleboardback:latest
     ports:
       - 8080:8080
     env_file:
@@ -22,13 +22,15 @@ services:
       context: ./
       dockerfile: Dockerfile
   simpleboard-front:
-    image: tahcy/simpleboardfront:0.2
+#    image: tahcy/simpleboardfront:0.2
+    image: tahcy/simpleboardfront:latest
     ports:
       - 80:80
     build:
       context: ./front/
       dockerfile: Dockerfile
       args:
-        - VITE_BACKEND_URL=http://localhost:8080/
+#        - VITE_BACKEND_URL=http://localhost:8080/
+        - VITE_BACKEND_URL=http://192.100.5.115:8080/
     depends_on:
       - simpleboard-back
