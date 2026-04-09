@@ -1,0 +1,34 @@
+version: '3.8'
+
+services:
+  simpleboard-db:
+    image: mariadb:latest
+    ports:
+      - 3306:3306
+    volumes:
+      - ./db:/var/lib/mysql
+    environment:
+      - MARIADB_ROOT_PASSWORD=dkfkqmffhqlrnfma
+      - MARIADB_DATABASE=simpleboard
+  simpleboard-back:
+    image: tahcy/simpleboardback:0.2
+    ports:
+      - 8080:8080
+    env_file:
+      - ./.env
+    depends_on:
+      - simpleboard-db
+    build:
+      context: ./
+      dockerfile: Dockerfile
+  simpleboard-front:
+    image: tahcy/simpleboardfront:0.2
+    ports:
+      - 80:80
+    build:
+      context: ./front/
+      dockerfile: Dockerfile
+      args:
+        - VITE_BACKEND_URL=http://localhost:8080/
+    depends_on:
+      - simpleboard-back
